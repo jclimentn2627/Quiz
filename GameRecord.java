@@ -1,25 +1,34 @@
 import java.time.LocalDateTime;
 
+/** The result of a completed game. */
 public class GameRecord {
-    private String nom;
-    private LocalDateTime tempsFinalitzacio;
-    private int numIncorrectes;
 
-    public GameRecord(String nom, LocalDateTime tempsFinalitzacio, int numIncorrectes) {
-        this.nom = nom;
-        this.tempsFinalitzacio = tempsFinalitzacio;
-        this.numIncorrectes = numIncorrectes;
+    private final String username;
+    private final LocalDateTime endDateTime;
+    private final int correctCount;
+    private final int incorrectCount;
+
+    public GameRecord(String username, LocalDateTime endDateTime,
+                      int correctCount, int incorrectCount) {
+        this.username = username;
+        this.endDateTime = endDateTime;
+        this.correctCount = correctCount;
+        this.incorrectCount = incorrectCount;
     }
 
-    public String getNom() {
-        return nom;
+    public String getUsername() {
+        return username;
     }
 
-    public LocalDateTime getTempsFinalitzacio() {
-        return tempsFinalitzacio;
+    public LocalDateTime getEndDateTime() {
+        return endDateTime;
     }
 
-    public int getNumIncorrectes() {
-        return numIncorrectes;
+    public int getCorrectCount() {
+        return correctCount;
+    }
+
+    public int getIncorrectCount() {
+        return incorrectCount;
     }
 }

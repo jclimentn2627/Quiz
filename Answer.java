@@ -1,10 +1,18 @@
+/** One of the possible choices for a question. */
 public class Answer {
-    private char lletra;
-    private String text;
-    private boolean correct;
 
-    public char getLletra() {
-        return lletra;
+    private final char label;
+    private final String text;
+    private final boolean correct;
+
+    public Answer(char label, String text, boolean correct) {
+        this.label = label;
+        this.text = text;
+        this.correct = correct;
+    }
+
+    public char getLabel() {
+        return label;
     }
 
     public String getText() {
