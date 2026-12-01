@@ -1,9 +1,8 @@
 import java.time.format.DateTimeFormatter;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
-import java.util.Scanner;
 
-/** Lògica del joc i input */
+/**Lògica del joc i estadístiques */
 public class QuizEngine {
 
     private static final int MIN_QUESTIONS = 5;
@@ -16,12 +15,10 @@ public class QuizEngine {
             DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm:ss");
 
     private final QuestionBank questionBank;
-    private final Scanner scanner;
     private final ArrayList<GameRecord> history;
 
     public QuizEngine() {
         questionBank = new QuestionBank();
-        scanner = new Scanner(System.in);
         history = new ArrayList<>();
     }
 
@@ -52,7 +49,7 @@ public class QuizEngine {
     }
 
     /**
-     * Retorna el missatge final
+     * Retorna el missatge amb percentatge
      */
     public String getFeedbackMessage(int correct, int total) {
         double percentage = correct * 100.0 / total;
@@ -69,7 +66,7 @@ public class QuizEngine {
         return String.format("%s (%.2f%%)", message, percentage);
     }
 
-    /** Si es vertader retorna repetir */
+    /** Retorna si és true per reptir*/
     public boolean askPlayAgain() {
         while (true) {
             String input = readLine("\nVols tornar a jugar? (S/N): ");
@@ -142,6 +139,6 @@ public class QuizEngine {
 
     private String readLine(String prompt) {
         System.out.print(prompt);
-        return scanner.nextLine().trim();
+        return Teclat.llegirString().trim();
     }
 }
