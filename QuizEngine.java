@@ -2,143 +2,144 @@ import java.time.format.DateTimeFormatter;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 
-/**Lògica del joc i estadístiques */
+/** Lògica del joc, validació de les entrades i estadístiques. */
 public class QuizEngine {
 
-    private static final int MIN_QUESTIONS = 5;
-    // Final messages: edit them here.
-    private static final String LOW_MESSAGE = "Bon començament! Cada intent t'ajuda a aprendre.";
-    private static final String MEDIUM_MESSAGE = "Vas per bon camí! Continua aprenent.";
-    private static final String HIGH_MESSAGE = "Molt bé! Saps cuidar força bé una mascota.";
-    private static final String PERFECT_MESSAGE = "Perfecte! Has encertat totes les preguntes.";
-    private static final DateTimeFormatter DATE_FORMAT =
+    private static final int MINIM_PREGUNTES = 5;
+    // Missatges finals: es poden modificar aquí.
+    private static final String MISSATGE_BAIX = "Bon començament! Cada intent t'ajuda a aprendre.";
+    private static final String MISSATGE_MITJA = "Vas per bon camí! Continua aprenent.";
+    private static final String MISSATGE_ALT = "Molt bé! Saps cuidar força bé una mascota.";
+    private static final String MISSATGE_PERFECTE = "Perfecte! Has encertat totes les preguntes.";
+    private static final DateTimeFormatter FORMAT_DATA =
             DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm:ss");
 
-    private final QuestionBank questionBank;
-    private final ArrayList<GameRecord> history;
+    private final QuestionBank bancPreguntes;
+    private final ArrayList<GameRecord> historial;
 
     public QuizEngine() {
-        questionBank = new QuestionBank();
-        history = new ArrayList<>();
+        bancPreguntes = new QuestionBank();
+        historial = new ArrayList<>();
     }
 
-    public String askUsername() {
-        String username = readLine("Nom d'usuari: ");
-        while (username.isEmpty()) {
-            username = readLine("El nom no pot estar buit. Nom d'usuari: ");
+    public String demanarNomUsuari() {
+        String nomUsuari = llegirLinia("Nom d'usuari: ");
+        while (nomUsuari.isEmpty()) {
+            nomUsuari = llegirLinia("El nom no pot estar buit. Nom d'usuari: ");
         }
-        return username;
+        return nomUsuari;
     }
 
-    public void playGame(String username) {
-        String category = askCategory();
-        int total = askQuestionCount(questionBank.getQuestionCount(category));
-        int correct = 0;
-        for (Question question : questionBank.getRandomQuestions(category, total)) {
-            showQuestion(question);
-            if (question.isCorrectAnswer(askAnswer())) {
-                correct++;
+    public void jugarPartida(String nomUsuari) {
+        String categoria = demanarCategoria();
+        int total = demanarNombrePreguntes(bancPreguntes.obtenirNombrePreguntes(categoria));
+        int encerts = 0;
+        for (Question pregunta : bancPreguntes.obtenirPreguntesAleatories(categoria, total)) {
+            mostrarPregunta(pregunta);
+            if (pregunta.esRespostaCorrecta(demanarResposta())) {
+                encerts++;
                 System.out.println("Correcte!");
             } else {
                 System.out.println("Incorrecte.");
             }
         }
-        history.add(new GameRecord(username, LocalDateTime.now(), correct, total - correct));
-        System.out.println("\n" + getFeedbackMessage(correct, total));
-        System.out.println("Correctes: " + correct + " | Incorrectes: " + (total - correct));
+        historial.add(new GameRecord(nomUsuari, LocalDateTime.now(), encerts, total - encerts));
+        System.out.println("\n" + obtenirMissatgeFinal(encerts, total));
+        System.out.println("Correctes: " + encerts + " | Incorrectes: " + (total - encerts));
     }
 
     /**
-     * Retorna el missatge amb percentatge
+     * Retorna el missatge final amb el percentatge.
+     * Intervals amb decimals: més del 33% és mitjà i més del 66% és alt.
      */
-    public String getFeedbackMessage(int correct, int total) {
-        double percentage = correct * 100.0 / total;
-        String message;
-        if (correct == total) {
-            message = PERFECT_MESSAGE;
-        } else if (percentage > 66) {
-            message = HIGH_MESSAGE;
-        } else if (percentage > 33) {
-            message = MEDIUM_MESSAGE;
+    public String obtenirMissatgeFinal(int encerts, int total) {
+        double percentatge = encerts * 100.0 / total;
+        String missatge;
+        if (encerts == total) {
+            missatge = MISSATGE_PERFECTE;
+        } else if (percentatge > 66) {
+            missatge = MISSATGE_ALT;
+        } else if (percentatge > 33) {
+            missatge = MISSATGE_MITJA;
         } else {
-            message = LOW_MESSAGE;
+            missatge = MISSATGE_BAIX;
         }
-        return String.format("%s (%.2f%%)", message, percentage);
+        return String.format("%s (%.2f%%)", missatge, percentatge);
     }
 
-    /** Retorna si és true per reptir*/
-    public boolean askPlayAgain() {
+    /** Retorna true per tornar a jugar i false per sortir. */
+    public boolean demanarTornarAJugar() {
         while (true) {
-            String input = readLine("\nVols tornar a jugar? (S/N): ");
-            if (input.equalsIgnoreCase("S")) {
+            String entrada = llegirLinia("\nVols tornar a jugar? (S/N): ");
+            if (entrada.equalsIgnoreCase("S")) {
                 return true;
             }
-            if (input.equalsIgnoreCase("N")) {
+            if (entrada.equalsIgnoreCase("N")) {
                 return false;
             }
             System.out.println("Error: escriu S o N.");
         }
     }
 
-    public void showStatistics() {
+    public void mostrarEstadistiques() {
         System.out.println("\n=== ESTADÍSTIQUES ===");
-        for (GameRecord record : history) {
-            System.out.println(record.getUsername()
-                    + " | " + record.getEndDateTime().format(DATE_FORMAT)
-                    + " | Correctes: " + record.getCorrectCount()
-                    + " | Incorrectes: " + record.getIncorrectCount());
+        for (GameRecord registre : historial) {
+            System.out.println(registre.obtenirNomUsuari()
+                    + " | " + registre.obtenirDataHoraFinal().format(FORMAT_DATA)
+                    + " | Correctes: " + registre.obtenirTotalCorrectes()
+                    + " | Incorrectes: " + registre.obtenirTotalIncorrectes());
         }
     }
 
-    private String askCategory() {
+    private String demanarCategoria() {
         while (true) {
-            String input = readLine("\n1. " + QuestionBank.CAT_CATEGORY
-                    + "\n2. " + QuestionBank.DOG_CATEGORY + "\nTria categoria: ");
-            if (input.equals("1")) {
-                return QuestionBank.CAT_CATEGORY;
+            String entrada = llegirLinia("\n1. " + QuestionBank.CATEGORIA_GATS
+                    + "\n2. " + QuestionBank.CATEGORIA_GOSSOS + "\nTria categoria: ");
+            if (entrada.equals("1")) {
+                return QuestionBank.CATEGORIA_GATS;
             }
-            if (input.equals("2")) {
-                return QuestionBank.DOG_CATEGORY;
+            if (entrada.equals("2")) {
+                return QuestionBank.CATEGORIA_GOSSOS;
             }
             System.out.println("Error: escriu 1 o 2.");
         }
     }
 
-    private int askQuestionCount(int maximum) {
+    private int demanarNombrePreguntes(int maxim) {
         while (true) {
-            String input = readLine("Quantes preguntes vols? ("
-                    + MIN_QUESTIONS + "-" + maximum + "): ");
+            String entrada = llegirLinia("Quantes preguntes vols? ("
+                    + MINIM_PREGUNTES + "-" + maxim + "): ");
             try {
-                int amount = Integer.parseInt(input);
-                if (amount >= MIN_QUESTIONS && amount <= maximum) {
-                    return amount;
+                int quantitat = Integer.parseInt(entrada);
+                if (quantitat >= MINIM_PREGUNTES && quantitat <= maxim) {
+                    return quantitat;
                 }
             } catch (NumberFormatException e) {
-                // Not a number: the error below is shown.
+                // No és un número: es mostra l'error de sota.
             }
             System.out.println("Error: número no vàlid.");
         }
     }
 
-    private char askAnswer() {
+    private char demanarResposta() {
         while (true) {
-            String input = readLine("Resposta (A/B/C): ").toUpperCase();
-            if (input.equals("A") || input.equals("B") || input.equals("C")) {
-                return input.charAt(0);
+            String entrada = llegirLinia("Resposta (A/B/C): ").toUpperCase();
+            if (entrada.equals("A") || entrada.equals("B") || entrada.equals("C")) {
+                return entrada.charAt(0);
             }
             System.out.println("Error: només pots escriure A, B o C.");
         }
     }
 
-    private void showQuestion(Question question) {
-        System.out.println("\n" + question.getText());
-        for (Answer answer : question.getAnswers()) {
-            System.out.println(answer.getLabel() + ") " + answer.getText());
+    private void mostrarPregunta(Question pregunta) {
+        System.out.println("\n" + pregunta.obtenirText());
+        for (Answer resposta : pregunta.obtenirRespostes()) {
+            System.out.println(resposta.obtenirLletra() + ") " + resposta.obtenirText());
         }
     }
 
-    private String readLine(String prompt) {
-        System.out.print(prompt);
+    private String llegirLinia(String peticio) {
+        System.out.print(peticio);
         return Teclat.llegirString().trim();
     }
 }

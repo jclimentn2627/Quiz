@@ -1,33 +1,33 @@
-/** Una sola pregunta quiz */
+/** Una pregunta del joc amb la seva categoria i tres respostes. */
 public class Question {
 
     private final String text;
-    private final String category;
-    private final Answer[] answers;
+    private final String categoria;
+    private final Answer[] respostes;
 
-    public Question(String text, String category, Answer[] answers) {
+    public Question(String text, String categoria, Answer[] respostes) {
         this.text = text;
-        this.category = category;
-        this.answers = answers;
+        this.categoria = categoria;
+        this.respostes = respostes;
     }
 
-    public String getText() {
+    public String obtenirText() {
         return text;
     }
 
-    public String getCategory() {
-        return category;
+    public String obtenirCategoria() {
+        return categoria;
     }
 
-    public Answer[] getAnswers() {
-        return answers;
+    public Answer[] obtenirRespostes() {
+        return respostes;
     }
 
-    /** Retorna si es vertader */
-    public boolean isCorrectAnswer(char choice) {
-        for (Answer answer : answers) {
-            if (answer.getLabel() == Character.toUpperCase(choice)) {
-                return answer.isCorrect();
+    /** Retorna true si la lletra triada (majúscula o minúscula) és la correcta. */
+    public boolean esRespostaCorrecta(char opcio) {
+        for (Answer resposta : respostes) {
+            if (resposta.obtenirLletra() == Character.toUpperCase(opcio)) {
+                return resposta.esCorrecta();
             }
         }
         return false;

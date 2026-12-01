@@ -1,11 +1,12 @@
+/** Punt d'entrada del programa. */
 public class Main {
 
-    public static void main(String[] args) {
-        QuizEngine engine = new QuizEngine();
-        String username = engine.askUsername();
+    public static void main(String[] arguments) {
+        QuizEngine motor = new QuizEngine();
+        String nomUsuari = motor.demanarNomUsuari();
         do {
-            engine.playGame(username);
-        } while (engine.askPlayAgain());
-        engine.showStatistics();
+            motor.jugarPartida(nomUsuari);
+        } while (motor.demanarTornarAJugar());
+        motor.mostrarEstadistiques();
     }
 }

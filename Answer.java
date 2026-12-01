@@ -1,25 +1,25 @@
-/** Posibles opcions a escollir */
+/** Una de les opcions possibles d'una pregunta. */
 public class Answer {
 
-    private final char label;
+    private final char lletra;
     private final String text;
-    private final boolean correct;
+    private final boolean correcta;
 
-    public Answer(char label, String text, boolean correct) {
-        this.label = label;
+    public Answer(char lletra, String text, boolean correcta) {
+        this.lletra = lletra;
         this.text = text;
-        this.correct = correct;
+        this.correcta = correcta;
     }
 
-    public char getLabel() {
-        return label;
+    public char obtenirLletra() {
+        return lletra;
     }
 
-    public String getText() {
+    public String obtenirText() {
         return text;
     }
 
-    public boolean isCorrect() {
-        return correct;
+    public boolean esCorrecta() {
+        return correcta;
     }
 }
