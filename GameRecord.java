@@ -1,6 +1,6 @@
 import java.time.LocalDateTime;
 
-/** The result of a completed game. */
+/** Resultat */
 public class GameRecord {
 
     private final String username;

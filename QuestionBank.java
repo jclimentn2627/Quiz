@@ -1,6 +1,6 @@
 import java.util.Random;
 
-/** Stores all the questions and returns random ones by category. */
+/** Guarda totes les preguntes */
 public class QuestionBank {
 
     public static final String CAT_CATEGORY = "Cura de gats";
@@ -19,7 +19,7 @@ public class QuestionBank {
         return getQuestions(category).length;
     }
 
-    /** Returns the requested number of random questions, without repeats. */
+    /** Retorna un nombre de preguntes aleatòri */
     public Question[] getRandomQuestions(String category, int amount) {
         Question[] copy = getQuestions(category).clone();
         if (amount < 0 || amount > copy.length) {

@@ -1,4 +1,4 @@
-/** One of the possible choices for a question. */
+/** Posibles opcions a escollir */
 public class Answer {
 
     private final char label;

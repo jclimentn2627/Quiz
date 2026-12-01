@@ -1,4 +1,4 @@
-/** A quiz question with its category and three answers. */
+/** Una sola pregunta quiz */
 public class Question {
 
     private final String text;
@@ -23,7 +23,7 @@ public class Question {
         return answers;
     }
 
-    /** Returns true if the chosen label (any case) is the correct one. */
+    /** Retorna si es vertader */
     public boolean isCorrectAnswer(char choice) {
         for (Answer answer : answers) {
             if (answer.getLabel() == Character.toUpperCase(choice)) {

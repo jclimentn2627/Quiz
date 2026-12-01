@@ -3,7 +3,7 @@ import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.Scanner;
 
-/** Game logic, input validation and statistics. */
+/** Lògica del joc i input */
 public class QuizEngine {
 
     private static final int MIN_QUESTIONS = 5;
@@ -52,8 +52,7 @@ public class QuizEngine {
     }
 
     /**
-     * Returns the final message with the percentage.
-     * Decimal ranges: above 33% is medium, above 66% is high.
+     * Retorna el missatge final
      */
     public String getFeedbackMessage(int correct, int total) {
         double percentage = correct * 100.0 / total;
@@ -70,7 +69,7 @@ public class QuizEngine {
         return String.format("%s (%.2f%%)", message, percentage);
     }
 
-    /** Returns true to play again and false to exit. */
+    /** Si es vertader retorna repetir */
     public boolean askPlayAgain() {
         while (true) {
             String input = readLine("\nVols tornar a jugar? (S/N): ");
