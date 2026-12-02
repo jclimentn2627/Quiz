@@ -1,4 +1,4 @@
-/** Una pregunta del joc amb la seva categoria i tres respostes. */
+// Una pregunta del joc amb la seva categoria i tres respostes. //
 public class Question {
 
     private final String text;
@@ -23,7 +23,7 @@ public class Question {
         return respostes;
     }
 
-    /** Retorna true si la lletra triada (majúscula o minúscula) és la correcta. */
+    // Retorna true si la lletra triada (majúscula o minúscula) és la correcta. //
     public boolean esRespostaCorrecta(char opcio) {
         for (Answer resposta : respostes) {
             if (resposta.obtenirLletra() == Character.toUpperCase(opcio)) {

@@ -1,6 +1,6 @@
 import java.util.Random;
 
-/** Guarda totes les preguntes i en retorna d'aleatòries per categoria. */
+// Guarda totes les preguntes i en retorna d'aleatòries per categoria. //
 public class QuestionBank {
 
     public static final String CATEGORIA_GATS = "Cura de gats";
@@ -19,7 +19,7 @@ public class QuestionBank {
         return obtenirPreguntes(categoria).length;
     }
 
-    /** Retorna la quantitat demanada de preguntes aleatòries, sense repeticions. */
+    // Retorna la quantitat demanada de preguntes aleatòries, sense repeticions.
     public Question[] obtenirPreguntesAleatories(String categoria, int quantitat) {
         Question[] copia = obtenirPreguntes(categoria).clone();
         if (quantitat < 0 || quantitat > copia.length) {
@@ -34,6 +34,7 @@ public class QuestionBank {
         return seleccionades;
     }
 
+    //Retorna l'Array que pertany
     private Question[] obtenirPreguntes(String categoria) {
         if (CATEGORIA_GATS.equals(categoria)) {
             return preguntesGats;
@@ -54,6 +55,7 @@ public class QuestionBank {
         return new Question(text, categoria, respostes);
     }
 
+    // Carregar totes les preguntes a l'Array Question[] + resposta correcta
     private Question[] carregarPreguntesGats() {
         return new Question[] {
                 crearPregunta("Cada quant ha de tenir aigua fresca un gat?",

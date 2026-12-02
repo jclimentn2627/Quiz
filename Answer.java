@@ -1,4 +1,4 @@
-/** Una de les opcions possibles d'una pregunta. */
+// Una de les opcions possibles d'una pregunta. //
 public class Answer {
 
     private final char lletra;
